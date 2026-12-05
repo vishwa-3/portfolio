@@ -23,22 +23,15 @@ const tier =
 if (still) root.classList.add("lite");
 if (tier === "low") root.classList.add("low");
 
-// ---------------------------------------------------------
-// Hero game: a little bot walks a grid and eats the resources you click,
-// like the simulation engine in your projects. It runs on a
-// fixed tick (not every frame), so it is very light.
-// EDIT: agents (how many bots), tickMs (speed, lower = faster), seed
-// ---------------------------------------------------------
 const SIM = {
   cols: 32,
   rows: 20,
   seed: 42, // same seed = same world every load
-  maxFood: 0, // resources that spawn by themselves (0 = only your clicks)
   high: { agents: 1, tickMs: 100, dpr: 2 },
   mid: { agents: 1, tickMs: 130, dpr: 1.5 },
   low: { agents: 1, tickMs: 170, dpr: 1 },
   agentColors: ["#c084fc", "#a855f7", "#9333ea", "#e9d5ff"],
-  foodColors: ["#d8b4fe", "#f5e9ff"],
+  foodColor: "#d8b4fe",
 };
 
 (function initSim() {
@@ -66,8 +59,7 @@ const SIM = {
   let agents = [],
     food = [],
     pops = [];
-  let tick = 0,
-    score = 0;
+  let score = 0;
   let W = 0,
     H = 0,
     dpr = 1;
@@ -93,40 +85,26 @@ const SIM = {
 
   // One simulation step: each agent walks one tile toward the nearest resource
   function step() {
-    tick++;
-    if (tick % 6 === 0 && food.length < SIM.maxFood) addRandomFood();
+    let scoreChanged = false;
 
-    const claimed = new Set(); // so agents spread out instead of queuing
     for (const a of agents) {
       a.trail.push({ x: a.x, y: a.y });
       if (a.trail.length > 5) a.trail.shift();
 
       let best = null,
-        bestDist = 1e9,
-        fallback = null,
-        fallbackDist = 1e9;
+        bestDist = 1e9;
       for (const f of food) {
         const d = Math.abs(f.x - a.x) + Math.abs(f.y - a.y);
-        if (d < fallbackDist) {
-          fallbackDist = d;
-          fallback = f;
-        }
-        if (!claimed.has(f) && d < bestDist) {
+        if (d < bestDist) {
           bestDist = d;
           best = f;
         }
       }
-      if (!best) best = fallback; // everything is claimed: go for the nearest
-      if (best) claimed.add(best);
 
       if (best) {
         const dx = best.x - a.x,
           dy = best.y - a.y;
-        const moveX =
-          dx !== 0 &&
-          (Math.abs(dx) > Math.abs(dy) ||
-            dy === 0 ||
-            (Math.abs(dx) === Math.abs(dy) && tick % 2 === 0));
+        const moveX = dx !== 0 && (Math.abs(dx) > Math.abs(dy) || dy === 0);
         if (moveX) a.x += Math.sign(dx);
         else a.y += Math.sign(dy);
       } else {
@@ -148,24 +126,26 @@ const SIM = {
       if (k > -1) {
         food.splice(k, 1);
         score++;
+        scoreChanged = true;
         pops.push({ x: a.x, y: a.y, t: 0 });
       }
     }
 
     for (const p of pops) p.t++;
     pops = pops.filter((p) => p.t < 4);
+    if (scoreChanged) hud();
   }
 
   function draw() {
     ctx.clearRect(0, 0, W, H);
     const u = W / COLS; // tile size in pixels
 
-    // resources (they blink)
-    const blink = (tick >> 2) & 1;
-    ctx.fillStyle = SIM.foodColors[blink];
-    const fs = u * (blink ? 0.52 : 0.42);
+    // resources
+    ctx.fillStyle = SIM.foodColor;
+    const fs = u * 0.46;
+    const fo = (u - fs) / 2;
     for (const f of food) {
-      ctx.fillRect(f.x * u + (u - fs) / 2, f.y * u + (u - fs) / 2, fs, fs);
+      ctx.fillRect(f.x * u + fo, f.y * u + fo, fs, fs);
     }
 
     // agents: fading trail, body, eyes
@@ -198,14 +178,14 @@ const SIM = {
     ctx.globalAlpha = 1;
   }
 
-  const hudTick = document.getElementById("hud-tick");
   const hudAgents = document.getElementById("hud-agents");
   const hudScore = document.getElementById("hud-score");
-  function hud() {
-    hudTick.textContent = "tick " + String(tick).padStart(4, "0");
+  if (hudAgents) {
     hudAgents.textContent =
       (agents.length === 1 ? "bot " : "bots ") + agents.length;
-    hudScore.textContent = "score " + score;
+  }
+  function hud() {
+    if (hudScore) hudScore.textContent = "score " + score;
   }
 
   function resize() {
@@ -244,7 +224,6 @@ const SIM = {
   function loop() {
     step();
     draw();
-    if (tick % 2 === 0) hud();
     timer = setTimeout(loop, cfg.tickMs);
   }
 
