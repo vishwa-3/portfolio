@@ -1,0 +1,455 @@
+/* =========================================================
+   EDIT HERE FIRST: colors, font and spacing
+   ========================================================= */
+:root {
+  --bg: #06040d;
+  --card: rgba(255, 255, 255, 0.03);
+  --card-hover: rgba(168, 85, 247, 0.08);
+  --line: rgba(192, 132, 252, 0.2);
+  --line-hover: rgba(192, 132, 252, 0.65);
+  --text: #ece6fb;
+  --muted: #9d95bb;
+  --accent: #c084fc;          /* main purple */
+  --accent-strong: #9333ea;   /* deeper purple */
+  --glow: rgba(147, 51, 234, 0.5);
+
+  --font: "JetBrains Mono", ui-monospace, "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+  --gap: 14px;
+  --radius: 6px;
+  --max-width: 1100px;
+  --row-height: 150px;
+}
+
+/* =========================================================
+   Base
+   ========================================================= */
+*,
+*::before,
+*::after { box-sizing: border-box; }
+
+html { color-scheme: dark; -webkit-text-size-adjust: 100%; }
+
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: var(--font);
+  font-size: 14px;
+  line-height: 1.7;
+  color: var(--text);
+  background-color: var(--bg);
+}
+
+/* Purple glow: one fixed, static layer (never repainted while
+   scrolling), which keeps it smooth on low-end phones. */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(65% 50% at 50% -8%, var(--glow), transparent 70%),
+    radial-gradient(40% 35% at 100% 50%, rgba(147, 51, 234, 0.2), transparent 70%),
+    radial-gradient(40% 35% at 0% 85%, rgba(168, 85, 247, 0.14), transparent 70%);
+}
+
+h1, h2, h3, p, ul { margin: 0; padding: 0; }
+ul { list-style: none; }
+a { color: inherit; text-decoration: none; }
+
+[id] { scroll-margin-top: 16px; }
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+/* =========================================================
+   Header
+   ========================================================= */
+.site {
+  width: min(100% - 32px, var(--max-width));
+  margin: 0 auto;
+  padding: 22px 0 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.logo { font-weight: 700; font-size: 16px; }
+.logo span { color: var(--accent); }
+
+.site nav { display: flex; flex-wrap: wrap; gap: 4px 22px; font-size: 13px; color: var(--muted); }
+.site nav a { transition: color 0.2s ease; }
+.site nav a:hover { color: var(--accent); }
+
+/* =========================================================
+   Grid: 4 columns on desktop, 2 on tablet, 1 on phone
+   ========================================================= */
+.grid {
+  width: min(100% - 32px, var(--max-width));
+  margin: 0 auto;
+  padding: 24px 0;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  grid-auto-rows: minmax(var(--row-height), auto);
+  gap: var(--gap);
+}
+
+.w2 { grid-column: span 2; }
+.w4 { grid-column: span 4; }
+.h2 { grid-row: span 2; }
+
+/* =========================================================
+   Cards
+   ========================================================= */
+.card {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  gap: 8px;
+  padding: 22px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.card:hover {
+  border-color: var(--line-hover);
+  background: var(--card-hover);
+}
+
+.label {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--accent);
+}
+
+h2 { font-size: 16px; font-weight: 700; line-height: 1.4; }
+h3 { font-size: 12px; font-weight: 500; color: var(--muted); margin-top: 6px; }
+
+.meta { font-size: 12px; color: var(--muted); }
+
+.card > p:not(.label):not(.meta) { color: #cfc8e6; }
+
+/* =========================================================
+   Hero
+   ========================================================= */
+.hero {
+  display: grid;
+  grid-template-columns: 1fr minmax(0, 440px);
+  align-items: center;
+  gap: 32px;
+  padding: 32px;
+  overflow: hidden;
+}
+
+.hero-text { display: flex; flex-direction: column; gap: 10px; }
+.hero .actions { margin-top: 14px; }
+
+.hero h1 {
+  font-size: clamp(26px, 3.7vw, 42px);
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  color: #ffffff;
+}
+
+.hl { color: var(--accent); }
+.hero .role { font-size: 14px; color: var(--muted); }
+.hero .tagline { font-size: 14px; font-weight: 500; color: var(--accent); }
+
+/* =========================================================
+   Game window (hero)
+   ========================================================= */
+.game-wrap { position: relative; width: 100%; justify-self: end; }
+
+/* decorations: dotted patch and outlined square, like the inspo */
+.game-wrap::before {
+  content: "";
+  position: absolute;
+  top: -14px;
+  right: -14px;
+  width: 72px;
+  height: 72px;
+  background: radial-gradient(circle, rgba(192, 132, 252, 0.5) 1px, transparent 1.6px) 0 0 / 10px 10px;
+}
+
+.game-wrap::after {
+  content: "";
+  position: absolute;
+  bottom: -12px;
+  left: -12px;
+  width: 46px;
+  height: 46px;
+  border: 1px solid rgba(192, 132, 252, 0.5);
+}
+
+.game {
+  position: relative;
+  z-index: 1;
+  background: #0a0714;
+  border: 1px solid var(--line-hover);
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+
+.game-bar,
+.game-hud {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 7px 12px;
+  font-size: 11px;
+  color: var(--muted);
+}
+
+.game-bar { border-bottom: 1px solid var(--line); }
+.game-hud { justify-content: space-between; border-top: 1px solid var(--line); font-variant-numeric: tabular-nums; }
+
+.dots { display: flex; gap: 5px; }
+.dots i { width: 8px; height: 8px; border-radius: 50%; background: rgba(192, 132, 252, 0.4); }
+.hint { margin-left: auto; color: var(--accent); }
+html.lite .hint { display: none; }
+
+/* the grid dots are plain CSS, so the script only draws the moving parts */
+#sim-canvas {
+  display: block;
+  width: 100%;
+  aspect-ratio: 8 / 5;
+  cursor: crosshair;
+  touch-action: manipulation;
+  background-image: radial-gradient(circle, rgba(192, 132, 252, 0.3) 1px, transparent 1.5px);
+  background-size: calc(100% / 32) calc(100% / 20);
+}
+
+/* =========================================================
+   Bold keywords: a purple marker with a light streak passing over it
+   ========================================================= */
+.nw { white-space: nowrap; }
+
+b {
+  position: relative;
+  display: inline-block;
+  white-space: nowrap;
+  padding: 0 6px;
+  margin: 0 -2px;
+  font-weight: 700;
+  color: #ffffff;
+  background: linear-gradient(90deg, rgba(147, 51, 234, 0.5), rgba(192, 132, 252, 0.3));
+  border-radius: 4px;
+  clip-path: inset(0 round 4px);   /* clips the streak without moving the text */
+}
+
+b::after,
+.chips li.key::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 45%;
+  background: linear-gradient(100deg, transparent, rgba(255, 255, 255, 0.55), transparent);
+  transform: translateX(-120%) skewX(-20deg);
+  opacity: 0;               /* hidden until the animation is allowed to run */
+  pointer-events: none;
+}
+
+/* =========================================================
+   Lists, chips, links
+   ========================================================= */
+.card ul:not(.chips):not(.links) {
+  display: grid;
+  gap: 6px;
+  margin-top: 4px;
+  color: #cfc8e6;
+}
+
+.card ul:not(.chips):not(.links) li {
+  position: relative;
+  padding-left: 16px;
+}
+
+.card ul:not(.chips):not(.links) li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.8em;
+  width: 6px;
+  height: 6px;
+  border-radius: 1px;
+  background: var(--accent-strong);
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.chips li {
+  position: relative;
+  padding: 2px 10px;
+  font-size: 12px;
+  color: #ddd3f7;
+  background: rgba(147, 51, 234, 0.14);
+  border: 1px solid rgba(192, 132, 252, 0.24);
+  border-radius: 4px;
+}
+
+/* Highlighted chips (the bold skills from the resume) */
+.chips li.key {
+  color: #ffffff;
+  font-weight: 700;
+  background: rgba(147, 51, 234, 0.32);
+  border-color: rgba(192, 132, 252, 0.65);
+  overflow: hidden;
+}
+
+.links { display: flex; flex-wrap: wrap; gap: 4px 28px; }
+.links a { font-size: 14px; font-weight: 500; transition: color 0.2s ease; }
+.links a::before { content: "> "; color: var(--accent); }
+.links a:hover { color: var(--accent); }
+
+.more {
+  align-self: flex-start;
+  margin-top: 4px;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--accent);
+}
+.more:hover { text-decoration: underline; text-underline-offset: 4px; }
+
+/* =========================================================
+   Animation
+   Runs only when: JS is on (html.js), the box is on screen
+   (.visible) and the device is not in lite mode (html.lite).
+   The streak is switched off on low-end devices, data saver and
+   "reduce motion". The highlights stay, they just stop moving.
+   Only transform is animated, so it stays cheap.
+   ========================================================= */
+@keyframes shine {
+  0%        { transform: translateX(-120%) skewX(-20deg); }
+  35%, 100% { transform: translateX(320%) skewX(-20deg); }
+}
+
+html.js:not(.lite):not(.low) .card.visible b::after,
+html.js:not(.lite):not(.low) .card.visible .chips li.key::after {
+  opacity: 1;
+  animation: shine 5s ease-in-out infinite;
+}
+
+html.js:not(.lite):not(.low) .card.visible b:nth-of-type(2)::after { animation-delay: 0.6s; }
+html.js:not(.lite):not(.low) .card.visible b:nth-of-type(3)::after { animation-delay: 1.2s; }
+html.js:not(.lite):not(.low) .card.visible b:nth-of-type(4)::after { animation-delay: 1.8s; }
+html.js:not(.lite):not(.low) .card.visible b:nth-of-type(n+5)::after { animation-delay: 2.4s; }
+
+html.js:not(.lite):not(.low) .card.visible .chips li.key:nth-child(2)::after { animation-delay: 0.8s; }
+html.js:not(.lite):not(.low) .card.visible .chips li.key:nth-child(3)::after { animation-delay: 1.6s; }
+html.js:not(.lite):not(.low) .card.visible .chips li.key:nth-child(n+4)::after { animation-delay: 2.4s; }
+
+/* =========================================================
+   Reveal: each box fades up once when it first scrolls into view.
+   Off in lite mode (reduce motion / data saver).
+   ========================================================= */
+@keyframes rise {
+  from { opacity: 0; transform: translateY(14px); }
+  to   { opacity: 1; transform: none; }
+}
+
+html.js:not(.lite) .card { opacity: 0; }
+html.js:not(.lite) .card.seen {
+  animation: rise 0.6s ease-out both;
+  animation-delay: var(--d, 0s);
+}
+
+/* =========================================================
+   Contact + buttons
+   ========================================================= */
+.contact {
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 18px;
+  padding: 28px;
+}
+
+.actions { display: flex; flex-wrap: wrap; gap: 10px; }
+
+.btn {
+  font: inherit;
+  font-size: 13px;
+  font-weight: 500;
+  padding: 9px 18px;
+  color: var(--text);
+  background: transparent;
+  border: 1px solid var(--line-hover);
+  border-radius: var(--radius);
+  cursor: pointer;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.btn:hover { background: rgba(192, 132, 252, 0.16); }
+
+.btn.primary {
+  color: #ffffff;
+  background: var(--accent-strong);
+  border-color: var(--accent-strong);
+}
+.btn.primary:hover { background: #a855f7; border-color: #a855f7; }
+
+/* =========================================================
+   Footer
+   ========================================================= */
+footer {
+  width: min(100% - 32px, var(--max-width));
+  margin: 0 auto;
+  padding: 16px 0 40px;
+  font-size: 12px;
+  color: var(--muted);
+  text-align: center;
+}
+
+/* =========================================================
+   Responsive
+   ========================================================= */
+/* Tablet: 2 columns */
+@media (max-width: 900px) {
+  .grid { grid-template-columns: repeat(2, 1fr); }
+  .w4 { grid-column: span 2; }
+  .h2 { grid-row: auto; }
+  .hero { grid-template-columns: 1fr 1fr; gap: 24px; }
+}
+
+/* Small tablet / large phone: stack the hero */
+@media (max-width: 640px) {
+  .hero { grid-template-columns: 1fr; padding: 24px; gap: 28px; }
+  .game-wrap { justify-self: stretch; }
+}
+
+/* Phone: 1 column */
+@media (max-width: 560px) {
+  :root { --gap: 12px; --row-height: 120px; }
+  .grid { grid-template-columns: 1fr; padding-top: 16px; }
+  .w2, .w4 { grid-column: auto; }
+  .card { padding: 20px; }
+  .site { padding-top: 16px; }
+  .contact { flex-direction: column; align-items: flex-start; }
+  .actions { width: 100%; }
+  .actions .btn { flex: 1; text-align: center; }
+  .hint { display: none; }
+}
+
+/* Respect users who prefer no motion */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  .card { opacity: 1 !important; }
+}

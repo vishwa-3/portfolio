@@ -1,0 +1,267 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#06040d" />
+    <title>Vishwa Thangaraj | Software Developer</title>
+    <meta
+      name="description"
+      content="Portfolio of Vishwa Thangaraj, software developer working in C# and Unity."
+    />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <!--
+    HOW TO EDIT
+    - Each box is one <section class="card ...">. Change the text inside it.
+    - Box size classes: "w2" = 2 columns wide, "w4" = full width, "h2" = 2 rows tall.
+    - Wrap a word in <b>...</b> to give it the animated purple highlight.
+    - Add class "key" to a skill chip to highlight it too.
+    - The game in the hero is drawn by script.js. Tweak it in the SIM block at the top of that file.
+    - To add a box, copy any <section> and paste it where you want it.
+    - Colors, fonts and spacing live at the top of style.css.
+  -->
+
+    <header class="site">
+      <a class="logo" href="#top">Vishwa<span>_</span></a>
+      <nav aria-label="Main">
+        <a href="#about">#about-me</a>
+        <a href="#skills">#skills</a>
+        <a href="#projects">#projects</a>
+        <a href="#contact">#contact</a>
+      </nav>
+    </header>
+
+    <main class="grid">
+      <!-- HERO: text on the left, a small self-playing game on the right -->
+      <section class="card hero w4" id="top">
+        <div class="hero-text">
+          <p class="label">// hello, world</p>
+          <h1>
+            Vishwa is a <span class="hl">software developer</span> working in
+            <span class="hl">C#</span> and <span class="hl">Unity</span>.
+          </h1>
+          <p class="role">SDE | C# | Unity</p>
+          <p class="tagline">Building Software. Solving Problems.</p>
+          <div class="actions">
+            <a class="btn primary" href="#projects">View projects</a>
+            <a class="btn" href="#contact">Contact me</a>
+          </div>
+        </div>
+
+        <!-- A little bot walks a grid. Click the grid to drop a resource and it goes to eat it. -->
+        <div class="game-wrap">
+          <div class="game">
+            <div class="game-bar">
+              <span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>
+              <span>AgentSim.cs</span>
+              <span class="hint">click the grid to drop a resource</span>
+            </div>
+            <canvas
+              id="sim-canvas"
+              aria-label="Small game where a bot walks to the resources you click"
+            ></canvas>
+            <div class="game-hud">
+              <span id="hud-tick">tick 0000</span>
+              <span id="hud-agents">bot 1</span>
+              <span id="hud-score">score 0</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ABOUT -->
+      <section class="card w2" id="about">
+        <p class="label">#about-me</p>
+        <p>
+          Backend-focused developer with <b>2+ years</b> of production
+          <span class="nw"><b>C#</b>.</span> I build applications, internal
+          automation tools and
+          <span class="nw"><b>ASP.NET Core REST APIs</b>,</span> and care about
+          performance and clean design.
+        </p>
+      </section>
+
+      <!-- LINKS -->
+      <section class="card w2">
+        <p class="label">#find-me</p>
+        <ul class="links">
+          <li>
+            <a href="https://github.com/vishwa-3" target="_blank" rel="noopener"
+              >GitHub</a
+            >
+          </li>
+          <li>
+            <a
+              href="https://www.linkedin.com/in/vishwa3/"
+              target="_blank"
+              rel="noopener"
+              >LinkedIn</a
+            >
+          </li>
+          <li>
+            <a
+              href="https://leetcode.com/u/vishwa-3/"
+              target="_blank"
+              rel="noopener"
+              >LeetCode</a
+            >
+          </li>
+          <li>
+            <a href="https://vishwa3.itch.io/" target="_blank" rel="noopener"
+              >itch.io</a
+            >
+          </li>
+        </ul>
+      </section>
+
+      <!-- EXPERIENCE -->
+      <section class="card w2 h2">
+        <p class="label">#experience</p>
+        <h2>Game Developer, HFG Entertainments</h2>
+        <p class="meta">Chennai, India &middot; 09/2024 to present</p>
+        <ul>
+          <li>
+            Shipped <b>10+ projects</b> with modular
+            <span class="nw"><b>C#</b></span> systems and reusable UI.
+          </li>
+          <li>
+            Built an internal tool that cut setup from 8 hours to 1
+            <span class="nw">(<b>87% faster</b>),</span> saving
+            <span class="nw"><b>8+ hours/week</b>.</span>
+          </li>
+          <li>
+            Used <b>object pooling</b> and
+            <span class="nw"><b>draw-call batching</b></span> to remove frame
+            drops on mobile.
+          </li>
+          <li><b>Development Lead</b> on an active production project.</li>
+        </ul>
+      </section>
+
+      <!-- SKILLS -->
+      <section class="card w2 h2" id="skills">
+        <p class="label">#skills</p>
+
+        <h3>Languages</h3>
+        <ul class="chips">
+          <li class="key">C#</li>
+          <li>SQL</li>
+          <li>JavaScript</li>
+          <li>HTML</li>
+          <li>CSS</li>
+        </ul>
+
+        <h3>Frameworks</h3>
+        <ul class="chips">
+          <li class="key">ASP.NET Core</li>
+          <li>EF Core</li>
+          <li class="key">REST APIs</li>
+          <li>React</li>
+          <li>Hangfire</li>
+        </ul>
+
+        <h3>Tools</h3>
+        <ul class="chips">
+          <li>Unity</li>
+          <li class="key">PostgreSQL</li>
+          <li>Docker</li>
+          <li class="key">Git</li>
+          <li class="key">GitHub</li>
+          <li>GitHub Actions</li>
+          <li>Firebase</li>
+          <li>Postman</li>
+        </ul>
+
+        <h3>Core</h3>
+        <ul class="chips">
+          <li>OOP</li>
+          <li>Data Structures &amp; Algorithms</li>
+          <li>Design Patterns</li>
+          <li>CI/CD</li>
+        </ul>
+      </section>
+
+      <!-- PROJECT 1 -->
+      <section class="card w2" id="projects">
+        <p class="label">#web-api</p>
+        <h2>FamilyCare Medicine Reminder</h2>
+        <p>
+          Web API with <b>idempotent Hangfire jobs</b> and
+          <b>1-tap confirmation</b> (web, Telegram, SMS) for
+          <span class="nw"><b>zero duplicate alerts</b>.</span> Tracks tablet
+          stock and expiry in <b>PostgreSQL</b> and alerts caregivers about
+          missed doses.
+        </p>
+        <ul class="chips">
+          <li>ASP.NET Core</li>
+          <li>PostgreSQL</li>
+          <li>Hangfire</li>
+          <li>React</li>
+          <li>Docker</li>
+        </ul>
+        <a
+          class="more"
+          href="https://github.com/vishwa-3"
+          target="_blank"
+          rel="noopener"
+          >View on GitHub</a
+        >
+      </section>
+
+      <!-- PROJECT 2 -->
+      <section class="card w2">
+        <p class="label">#game-engine</p>
+        <h2>Deterministic Agent Simulation Engine</h2>
+        <p>
+          Fixed-step <b>C#</b> engine with <b>Utility AI</b> that runs
+          <b>1,000+ agents at 60 FPS</b> with zero GC allocations, and gives
+          <span class="nw"><b>100% deterministic replay</b></span> from the same
+          seed.
+        </p>
+        <ul class="chips">
+          <li>C#</li>
+          <li>Unity</li>
+          <li>Job System</li>
+          <li>Burst</li>
+          <li>NUnit</li>
+        </ul>
+        <a
+          class="more"
+          href="https://github.com/vishwa-3"
+          target="_blank"
+          rel="noopener"
+          >View on GitHub</a
+        >
+      </section>
+
+      <!-- CONTACT -->
+      <section class="card w4 contact" id="contact">
+        <div>
+          <h2>Let's build something together.</h2>
+          <p class="meta">Send me an email and I'll get back to you.</p>
+        </div>
+        <div class="actions">
+          <a class="btn primary" id="email-link" href="mailto:xx@gmail.com"
+            >xx@gmail.com</a
+          >
+          <button class="btn" id="copy-email" type="button">Copy email</button>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <p>&copy; <span id="year">2026</span> Vishwa Thangaraj</p>
+    </footer>
+
+    <script src="script.js"></script>
+  </body>
+</html>
